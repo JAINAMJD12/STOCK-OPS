@@ -8,6 +8,7 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [lastUpdated, setLastUpdated] = useState(null);
 
   useEffect(() => {
     // PWA Install Prompt Listener
@@ -26,6 +27,7 @@ const App = () => {
         .then(res => res.json())
         .then(liveResult => {
           setData(liveResult);
+          setLastUpdated(new Date().toLocaleTimeString());
           setIsLoading(false);
         })
         .catch(err => {
@@ -66,9 +68,12 @@ const App = () => {
       <header className="header" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
           <span className="brand">StockOps<span className="dot">.</span></span>
-          <div className="live-feed-indicator">
-            <span className="pulse-dot"></span>
-            <span>Live Feed Active (NSE/BSE)</span>
+          <div className="live-feed-indicator" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span className="pulse-dot"></span>
+              <span>Live Feed Active (NSE/BSE)</span>
+            </div>
+            {lastUpdated && <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Updated: {lastUpdated}</span>}
           </div>
         </div>
         {!isInstalled && (
